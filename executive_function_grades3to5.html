@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Brain Check-In — Grades 3–5</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#1A8FD4;--sky-l:#E3F4FD;
+  --sun:#E8A020;--sun-l:#FEF4E0;
+  --leaf:#1A9A50;--leaf-l:#E3F8EC;
+  --rose:#D43060;--rose-l:#FDE8F0;
+  --grape:#7040C4;--grape-l:#F0EAFB;
+  --coral:#D45020;--coral-l:#FEF0E8;
+  --red:#C02020;--red-l:#FDE8E8;
+  --ink:#1A1C2A;--ink2:#44485A;--muted:#8890A8;
+  --bg:#F0F4FF;--white:#FFFFFF;--border:#DDE2F0;
+  --green:#1A9A50;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+
+/* HEADER */
+.header{background:var(--sky);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.header-logo{font-family:'Fredoka One',cursive;font-size:20px;color:#fff;letter-spacing:.02em}
+.header-badge{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.35);border-radius:20px;padding:5px 14px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;color:#fff}
+
+/* HERO */
+.hero{background:var(--sky);padding:2.5rem 1.5rem 3.5rem;position:relative;overflow:hidden}
+.hero-bubbles{position:absolute;inset:0;pointer-events:none}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.b1{width:180px;height:180px;top:-50px;right:-30px}
+.b2{width:100px;height:100px;bottom:-20px;left:10%}
+.b3{width:60px;height:60px;top:40%;left:5%}
+.hero-inner{max-width:640px;margin:0 auto;position:relative;z-index:1;text-align:center}
+.hero-emoji{font-size:48px;margin-bottom:.75rem;display:block}
+h1{font-family:'Fredoka One',cursive;font-size:clamp(2rem,6vw,3rem);color:#fff;line-height:1.15;margin-bottom:.75rem;letter-spacing:.01em}
+h1 span{color:#FFE566}
+.hero-p{font-size:15px;color:rgba(255,255,255,.75);line-height:1.7;max-width:440px;margin:0 auto 1.5rem}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hchip{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;color:#fff}
+
+/* MAIN */
+.main{max-width:660px;margin:0 auto;padding:1.75rem 1.25rem 5rem}
+
+/* PROGRESS */
+.prog{background:var(--white);border-radius:14px;padding:1rem 1.25rem;margin-bottom:1.5rem;border:1.5px solid var(--border)}
+.prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.prog-label{font-weight:800;font-size:14px;color:var(--ink2)}
+.prog-pct{font-family:'Fredoka One',cursive;font-size:16px;color:var(--sky)}
+.prog-track{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--sky),#50C0F0);border-radius:6px;transition:width .5s ease}
+
+/* PART DOTS */
+.dots{display:flex;gap:8px;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap}
+.dot{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:14px;color:var(--muted);transition:all .2s}
+.dot.active{background:var(--sky);border-color:var(--sky);color:#fff}
+.dot.done{background:var(--leaf-l);border-color:var(--leaf);color:var(--leaf)}
+
+/* SECTION CARD */
+.sec-card{background:var(--white);border-radius:18px;padding:1.25rem 1.5rem;margin-bottom:1rem;border:2px solid var(--border)}
+.sec-emoji{font-size:28px;margin-bottom:.5rem;display:block}
+.sec-name{font-family:'Fredoka One',cursive;font-size:22px;color:var(--ink);margin-bottom:.2rem}
+.sec-sub{font-size:13px;color:var(--muted)}
+
+/* QUESTION CARDS */
+.qcard{background:var(--white);border:2px solid var(--border);border-radius:16px;padding:1.25rem;margin-bottom:.85rem;transition:border-color .2s}
+.qcard.done{border-color:var(--sky)}
+.qnum{font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);margin-bottom:.4rem}
+.qtext{font-size:15px;color:var(--ink);line-height:1.6;margin-bottom:1rem;font-weight:600}
+.face-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.fbt{background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:10px 4px;cursor:pointer;text-align:center;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fbt-face{font-size:22px;line-height:1}
+.fbt-n{font-family:'Fredoka One',cursive;font-size:13px;color:var(--muted)}
+.fbt-l{font-size:9px;font-weight:700;color:var(--muted);line-height:1.3}
+.fbt:hover{border-color:var(--sky);background:var(--sky-l);transform:scale(1.04)}
+.fbt.v1{background:var(--leaf-l);border-color:var(--leaf)}.fbt.v1 .fbt-n,.fbt.v1 .fbt-l{color:var(--leaf)}
+.fbt.v2{background:var(--sky-l);border-color:var(--sky)}.fbt.v2 .fbt-n,.fbt.v2 .fbt-l{color:var(--sky)}
+.fbt.v3{background:var(--sun-l);border-color:var(--sun)}.fbt.v3 .fbt-n,.fbt.v3 .fbt-l{color:var(--sun)}
+.fbt.v4{background:var(--coral-l);border-color:var(--coral)}.fbt.v4 .fbt-n,.fbt.v4 .fbt-l{color:var(--coral)}
+.fbt.v5{background:var(--rose-l);border-color:var(--rose)}.fbt.v5 .fbt-n,.fbt.v5 .fbt-l{color:var(--rose)}
+.scale-hint{display:flex;justify-content:space-between;font-size:10px;color:#bbb;margin-top:4px}
+
+/* NAV */
+.nav{display:flex;gap:10px;align-items:center;margin-top:1.5rem;flex-wrap:wrap}
+.btn{padding:13px 28px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;cursor:pointer;border:none;border-radius:12px;transition:all .16s}
+.btn-sky{background:var(--sky);color:#fff}
+.btn-sky:hover{background:#1270A8;transform:translateY(-1px)}
+.btn-sky:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.btn-plain{background:var(--white);color:var(--muted);border:2px solid var(--border)}
+.btn-plain:hover{border-color:var(--ink2);color:var(--ink2)}
+.nav-hint{font-size:13px;color:var(--muted);margin-left:auto;font-weight:700}
+
+/* RESULTS */
+.results{display:none}
+.score-top{background:var(--sky);border-radius:20px;padding:2.5rem 1.5rem;text-align:center;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.score-top::before{content:'';position:absolute;bottom:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.trophy{font-size:48px;margin-bottom:.5rem;display:block}
+.score-num{font-family:'Fredoka One',cursive;font-size:64px;color:#fff;line-height:1;margin-bottom:.25rem}
+.score-out{font-size:14px;color:rgba(255,255,255,.55);margin-bottom:.75rem}
+.score-pill{display:inline-block;padding:6px 20px;border-radius:20px;font-family:'Fredoka One',cursive;font-size:15px;margin-bottom:.75rem}
+.score-head{font-family:'Fredoka One',cursive;font-size:22px;color:#fff;margin-bottom:.4rem}
+.score-sub{font-size:14px;color:rgba(255,255,255,.65);line-height:1.6;max-width:420px;margin:0 auto}
+.domains{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
+.dc{background:var(--white);border:2px solid var(--border);border-radius:14px;padding:1rem 1.25rem;text-align:center}
+.dc-emoji{font-size:22px;margin-bottom:.3rem}
+.dc-name{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+.dc-score{font-family:'Fredoka One',cursive;font-size:26px;margin-bottom:.4rem}
+.dc-bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-bottom:.3rem}
+.dc-fill{height:100%;border-radius:4px;transition:width 1s .2s}
+.dc-status{font-size:12px;font-weight:800}
+
+/* RUBRIC */
+.rub{background:var(--white);border:2px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:1.5rem}
+.rub-head{background:var(--sky);padding:1rem 1.5rem;text-align:center}
+.rub-head h3{font-family:'Fredoka One',cursive;font-size:18px;color:#fff}
+.rub-head p{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px}
+.rr{display:flex;gap:1rem;padding:.9rem 1.25rem;border-bottom:1.5px solid var(--border);align-items:flex-start}
+.rr:last-child{border-bottom:none}
+.rr-left{flex-shrink:0;text-align:center;width:80px}
+.rr-badge{font-family:'Fredoka One',cursive;font-size:11px;padding:3px 8px;border-radius:20px;display:block;margin-bottom:2px}
+.rr-range{font-family:'Fredoka One',cursive;font-size:13px;color:var(--ink2)}
+.rr-desc{font-size:13px;color:var(--ink2);line-height:1.6}
+
+/* RECS */
+.recs{border-radius:16px;padding:1.5rem;margin-bottom:1.5rem;border:2px solid}
+.recs h3{font-family:'Fredoka One',cursive;font-size:18px;margin-bottom:.85rem}
+.ri{display:flex;gap:10px;margin-bottom:.6rem;align-items:flex-start}
+.rdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.rtxt{font-size:13px;color:var(--ink2);line-height:1.6}
+.disc{background:var(--white);border:2px solid var(--border);border-radius:12px;padding:1rem 1.25rem;font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:1.5rem}
+.restart-wrap{text-align:center}
+.btn-restart{padding:13px 32px;background:var(--sky);color:#fff;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;cursor:pointer}
+.btn-restart:hover{background:#1270A8}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">My Brain Check-In</div>
+  <div class="header-badge">Grades 3–5</div>
+</div>
+
+<div class="hero">
+  <div class="hero-bubbles">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+  </div>
+  <div class="hero-inner">
+    <span class="hero-emoji">🧠✨</span>
+    <h1>How does your <span>brain</span><br>handle school stuff?</h1>
+    <p class="hero-p">This is a quick, fun check-in to see which brain skills are working great for you — and which ones are harder. Be honest! There are no wrong answers.</p>
+    <div class="hero-chips">
+      <div class="hchip">20 questions</div>
+      <div class="hchip">5 parts</div>
+      <div class="hchip">About 5 minutes</div>
+      <div class="hchip">Grades 3–5</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div id="assessment">
+    <div class="prog">
+      <div class="prog-top">
+        <div class="prog-label" id="plabel">Part 1 of 5</div>
+        <div class="prog-pct" id="ppct">0%</div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="pbar" style="width:0%"></div></div>
+    </div>
+
+    <div class="dots" id="dots"></div>
+
+    <div class="sec-card">
+      <span class="sec-emoji" id="semi"></span>
+      <div class="sec-name" id="sname"></div>
+      <div class="sec-sub" id="ssub"></div>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="nav">
+      <button class="btn btn-plain" id="prevBtn" style="display:none" onclick="prevS()">← Back</button>
+      <button class="btn btn-sky" id="nextBtn" disabled onclick="nextS()">Next part! →</button>
+      <div class="nav-hint" id="nhint">Answer all 4 questions first!</div>
+    </div>
+  </div>
+
+  <div class="results" id="results">
+    <div class="score-top">
+      <span class="trophy" id="trophy">🏆</span>
+      <div class="score-num" id="rscore">—</div>
+      <div class="score-out">out of 100</div>
+      <div class="score-pill" id="rband">—</div>
+      <div class="score-head" id="rhead">—</div>
+      <div class="score-sub" id="rsub">—</div>
+    </div>
+
+    <div class="domains" id="dgrid"></div>
+
+    <div class="rub">
+      <div class="rub-head">
+        <h3>What does your score mean?</h3>
+        <p>A guide just for grades 3–5</p>
+      </div>
+      <div class="rr">
+        <div class="rr-left"><span class="rr-badge" style="background:#E3F8EC;color:#1A9A50">Amazing!</span><div class="rr-range">80–100</div></div>
+        <div class="rr-desc">Your brain skills are super strong! You're great at starting things, remembering stuff, and staying focused. Keep it up!</div>
+      </div>
+      <div class="rr">
+        <div class="rr-left"><span class="rr-badge" style="background:#E3F4FD;color:#1A8FD4">Doing well!</span><div class="rr-range">60–79</div></div>
+        <div class="rr-desc">You're doing pretty well! Some things get tricky sometimes, but you're handling it. Learning a couple of tricks can make things even easier.</div>
+      </div>
+      <div class="rr">
+        <div class="rr-left"><span class="rr-badge" style="background:#FEF4E0;color:#E8A020">Getting there</span><div class="rr-range">40–59</div></div>
+        <div class="rr-desc">Some brain skills are making school harder. That's totally okay — it means you might need some extra help. Talk to your teacher or a parent!</div>
+      </div>
+      <div class="rr">
+        <div class="rr-left"><span class="rr-badge" style="background:#FEF0E8;color:#D45020">Need help</span><div class="rr-range">20–39</div></div>
+        <div class="rr-desc">Things are feeling pretty hard right now. Please tell a grown-up you trust — a teacher, counselor, or parent. They can really help!</div>
+      </div>
+      <div class="rr">
+        <div class="rr-left"><span class="rr-badge" style="background:#FDE8E8;color:#C02020">Tell someone</span><div class="rr-range">0–19</div></div>
+        <div class="rr-desc">School is feeling really, really hard. Please talk to a teacher or parent today. It's brave to ask for help, and they want to support you!</div>
+      </div>
+    </div>
+
+    <div class="recs" id="recs">
+      <h3>Things you can try!</h3>
+      <div id="reclist"></div>
+    </div>
+
+    <div class="disc">
+      <strong>A note for grown-ups reviewing this:</strong> This self-report tool is designed for grades 3–5 students using simple, age-appropriate language. Low scores may reflect ADHD, anxiety, learning differences, or skills not yet explicitly taught. This is a conversation starter — not a diagnosis. Please consult with a school counselor, psychologist, or pediatrician for clinical support.
+    </div>
+
+    <div class="restart-wrap">
+      <button class="btn-restart" onclick="restart()">Try again!</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const secs=[
+  {name:"Starting Things",sub:"How easy is it to get going on schoolwork?",emoji:"🚀",color:"#1A9A50",light:"#E3F8EC",
+   qs:["It's hard for me to start my homework, even when I know what to do.",
+       "I wait until the last minute to do things, even important stuff.",
+       "I don't know how to break a big project into smaller pieces.",
+       "I make a plan but then don't follow it."]},
+  {name:"Remembering Things",sub:"Keeping track of stuff in your head and in real life",emoji:"🧩",color:"#1A8FD4",light:"#E3F4FD",
+   qs:["I forget things my teacher just told me.",
+       "I lose my homework, pencils, or forget when things are due.",
+       "My desk, backpack, or room is always really messy.",
+       "It's hard for me to think about two things at the same time."]},
+  {name:"Paying Attention",sub:"Staying focused when you need to",emoji:"👀",color:"#E8A020",light:"#FEF4E0",
+   qs:["I get distracted really easily in class or when doing homework.",
+       "I daydream in class even when I'm trying not to.",
+       "I love doing fun things but keep putting off the boring stuff.",
+       "I read the same sentence many times and still don't understand it."]},
+  {name:"Dealing with Feelings",sub:"How you handle stress, frustration, and changes",emoji:"💛",color:"#D45020",light:"#FEF0E8",
+   qs:["I feel totally overwhelmed when I have a lot of schoolwork.",
+       "When something changes unexpectedly, I get really upset.",
+       "I can't stop thinking about mistakes I made.",
+       "When something is frustrating, I give up instead of trying."]},
+  {name:"Time & Knowing Yourself",sub:"Managing your time and understanding what you know",emoji:"⏰",color:"#7040C4",light:"#F0EAFB",
+   qs:["I think homework will be quick, but it always takes way longer.",
+       "I lose track of time and end up rushing or being late.",
+       "I don't check my work before turning it in.",
+       "I'm not sure if I really understand something until I get it wrong."]}
+];
+const faces=["😟","😕","😐","🙂","😄"];
+const fLabs=["Always","Often","Sometimes","Rarely","Never"];
+let cur=0,ans=[];
+
+function buildDots(){
+  document.getElementById('dots').innerHTML=secs.map((s,i)=>`<div class="dot" id="d${i}" title="${s.name}">${i+1}</div>`).join('');
+}
+function updDots(){secs.forEach((_,i)=>{const d=document.getElementById('d'+i);d.className='dot'+(i===cur?' active':i<cur?' done':'')})}
+function render(){
+  const s=secs[cur];
+  document.getElementById('semi').textContent=s.emoji;
+  document.getElementById('sname').textContent=s.name;
+  document.getElementById('ssub').textContent=s.sub;
+  document.getElementById('plabel').textContent=`Part ${cur+1} of ${secs.length} — ${s.name}`;
+  const pct=Math.round(cur/secs.length*100);
+  document.getElementById('pbar').style.width=pct+'%';
+  document.getElementById('ppct').textContent=pct+'%';
+  updDots();
+  const base=cur*4,qDiv=document.getElementById('questions');
+  qDiv.innerHTML='';
+  for(let i=0;i<4;i++){
+    const idx=base+i,v=ans[idx]||0;
+    let btns='';
+    for(let n=1;n<=5;n++){
+      btns+=`<button class="fbt${v===n?' v'+n:''}" onclick="pick(${idx},${n},this)">
+        <div class="fbt-face">${faces[n-1]}</div>
+        <div class="fbt-n">${n}</div>
+        <div class="fbt-l">${fLabs[n-1]}</div>
+      </button>`;
+    }
+    const c=document.createElement('div');
+    c.className='qcard'+(v?' done':'');c.id='qc'+idx;
+    c.innerHTML=`<div class="qnum">Question ${idx+1} of 20</div><div class="qtext">${s.qs[i]}</div><div class="face-row">${btns}</div><div class="scale-hint"><span>😟 Always a problem</span><span>Never a problem 😄</span></div>`;
+    qDiv.appendChild(c);
+  }
+  checkOk();
+  document.getElementById('prevBtn').style.display=cur>0?'':'none';
+}
+function pick(idx,v,btn){
+  ans[idx]=v;
+  btn.parentNode.querySelectorAll('.fbt').forEach(b=>b.className='fbt');
+  btn.className='fbt v'+v;
+  document.getElementById('qc'+idx).className='qcard done';
+  checkOk();
+}
+function checkOk(){
+  const base=cur*4,all=[0,1,2,3].every(i=>ans[base+i]);
+  const nb=document.getElementById('nextBtn');nb.disabled=!all;
+  document.getElementById('nhint').textContent=all?(cur<secs.length-1?'':'See your results!'):'Answer all 4 questions first!';
+  nb.textContent=cur===secs.length-1&&all?'See my results! 🎉':'Next part! →';
+}
+function nextS(){if(cur<secs.length-1){cur++;render();window.scrollTo(0,0);}else showRes();}
+function prevS(){if(cur>0){cur--;render();window.scrollTo(0,0);}}
+
+function showRes(){
+  document.getElementById('assessment').style.display='none';
+  document.getElementById('results').style.display='block';
+  const ds=secs.map((_,si)=>{const base=si*4,r=[0,1,2,3].reduce((a,i)=>a+(ans[base+i]||3),0);return Math.round((r-4)/16*100)});
+  const total=Math.round(ds.reduce((a,b)=>a+b)/5);
+  document.getElementById('rscore').textContent=total;
+  const bands=[
+    {min:80,emoji:'🏆',pill:'Amazing!',pillBg:'#E3F8EC',pillC:'#1A9A50',head:"Wow — your brain skills are super strong!",sub:"You're doing an amazing job with school stuff. Keep up the great work!"},
+    {min:60,emoji:'⭐',pill:'Doing well!',pillBg:'#E3F4FD',pillC:'#1A8FD4',head:"You're doing pretty great!",sub:"You handle most things well! A few little tricks could make the harder parts even easier."},
+    {min:40,emoji:'💪',pill:'Getting there',pillBg:'#FEF4E0',pillC:'#E8A020',head:"You're working hard — and you can get help!",sub:"Some things are making school harder. Talk to your teacher or counselor — they have tools that will really help you."},
+    {min:20,emoji:'🤝',pill:'Need help',pillBg:'#FEF0E8',pillC:'#D45020',head:"School is feeling really hard right now.",sub:"That's okay to say! Please tell a parent or teacher how you're feeling. They want to help you!"},
+    {min:0,emoji:'❤️',pill:'Tell someone',pillBg:'#FDE8E8',pillC:'#C02020',head:"You need someone to talk to — and that's brave.",sub:"Please tell a grown-up you trust today. You don't have to feel this way alone!"}
+  ];
+  const b=bands.find(x=>total>=x.min);
+  document.getElementById('trophy').textContent=b.emoji;
+  const rp=document.getElementById('rband');rp.textContent=b.pill;rp.style.background=b.pillBg;rp.style.color=b.pillC;
+  document.getElementById('rhead').textContent=b.head;
+  document.getElementById('rsub').textContent=b.sub;
+  document.getElementById('dgrid').innerHTML=secs.map((s,i)=>{
+    const sc=ds[i],bb=bands.find(x=>sc>=x.min);
+    return`<div class="dc"><div class="dc-emoji">${s.emoji}</div><div class="dc-name">${s.name}</div><div class="dc-score" style="color:${s.color}">${sc}</div><div class="dc-bar"><div class="dc-fill" style="width:${sc}%;background:${s.color}"></div></div><div class="dc-status" style="color:${bb.pillC}">${bb.pill}</div></div>`;
+  }).join('');
+  const recs=[];
+  if(total>=80){
+    recs.push({c:'#1A9A50',t:"You're doing awesome — keep using whatever you're already doing!"});
+    recs.push({c:'#1A9A50',t:"Try helping a classmate who finds some of these things harder."});
+    recs.push({c:'#1A9A50',t:"Challenge yourself with a bigger goal — your brain can handle it!"});
+  } else if(total>=60){
+    recs.push({c:'#1A8FD4',t:"Try using a checklist to remember what you need to do each day."});
+    recs.push({c:'#1A8FD4',t:"When you have a big project, ask an adult to help you break it into steps."});
+    recs.push({c:'#1A8FD4',t:"Set a timer when you do homework — it helps you stay on track."});
+  } else if(total>=40){
+    recs.push({c:'#E8A020',t:"Tell your teacher or counselor that some school things feel really hard."});
+    recs.push({c:'#E8A020',t:"Ask a parent to help you make a homework routine (same time, same spot every day)."});
+    recs.push({c:'#E8A020',t:"Try starting with the easiest task first to build momentum."});
+    recs.push({c:'#E8A020',t:"It's okay to ask for extra time or help — lots of kids need it!"});
+  } else {
+    recs.push({c:'#D45020',t:"Please tell a parent or teacher how hard things have been feeling."});
+    recs.push({c:'#D45020',t:"Ask your counselor if you can get some extra support at school."});
+    recs.push({c:'#D45020',t:"You are NOT lazy or dumb — your brain just might need some extra help, and that's totally okay."});
+    recs.push({c:'#D45020',t:"Be kind to yourself — you're trying your best, and help is available!"});
+  }
+  const weak=ds.indexOf(Math.min(...ds));
+  recs.push({c:'#7040C4',t:`The part that's hardest for you is "${secs[weak].name}" — that's a great place to start asking for help!`});
+  const recsBg={80:'#E3F8EC',60:'#E3F4FD',40:'#FEF4E0',0:'#FEF0E8'};
+  const recsC={80:'#1A9A50',60:'#1A8FD4',40:'#E8A020',0:'#D45020'};
+  const recsBorder={80:'#A8DFC0',60:'#A8D8F8',40:'#FAD890',0:'#F0C0A0'};
+  const bk=total>=80?80:total>=60?60:total>=40?40:0;
+  const recsEl=document.getElementById('recs');
+  recsEl.style.background=recsBg[bk];recsEl.style.borderColor=recsBorder[bk];
+  recsEl.querySelector('h3').style.color=recsC[bk];
+  document.getElementById('reclist').innerHTML=recs.map(r=>`<div class="ri"><div class="rdot" style="background:${r.c}"></div><div class="rtxt">${r.t}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+function restart(){cur=0;ans=[];document.getElementById('results').style.display='none';document.getElementById('assessment').style.display='block';render();window.scrollTo(0,0);}
+buildDots();render();
+</script>
+</body>
+</html>
